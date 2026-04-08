@@ -20,7 +20,7 @@ app.post('/forgot-password', (req, res) => {
     const mailOptions = {
         from: process.env.EMAIL_USER,
         to: email,
-        subject: 'Recuperação de Senha | AzDev',
+        subject: 'Recuperação de Senha | Padrão',
         text: `Olá, utilize este link para redefinir sua senha: https://${req.get('host')}/reset-password`
     };
 
