@@ -28,6 +28,11 @@ app.post('/forgot-password', (req, res) => {
         if (error) return res.status(500).json({ error: error.message });
         res.status(200).json({ message: 'Sucesso!' });
     });
+// Rota para abrir a página de reset
+app.get('/reset-password', (req, res) => {
+    res.sendFile(path.join(__dirname, 'reset-password.html'));
+});
+    
 });
 
 const PORT = process.env.PORT || 3000;
