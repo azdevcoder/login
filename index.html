@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AzDev</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #0b0e14; height: 100vh; display: flex; align-items: center; }
+        .card { background-color: #161b22; border: 1px solid #30363d; border-radius: 12px; }
+        .btn-primary { background-color: #00d2ff; border: none; color: #0b0e14; font-weight: bold; }
+        .btn-primary:hover { background-color: #00a8cc; }
+        .hidden { display: none !important; }
+        .form-control { background-color: #0d1117; border: 1px solid #30363d; color: white; }
+        .form-control:focus { background-color: #0d1117; color: white; border-color: #00d2ff; box-shadow: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+                
+                <div id="login-card" class="card shadow p-4">
+                    <h2 class="text-center mb-4" style="color: #00d2ff;">Login</h2>
+                    <form id="login-form">
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="E-mail" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" class="form-control" placeholder="Senha" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#" id="go-to-forgot" class="text-info text-decoration-none small">Esqueceu a senha?</a>
+                    </div>
+                </div>
+
+                <div id="forgot-card" class="card shadow p-4 hidden">
+                    <h2 class="text-center mb-3" style="color: #00d2ff;">Recuperar</h2>
+                    <p class="text-center text-muted small">Enviaremos um link de acesso para seu e-mail.</p>
+                    <form id="forgot-form">
+                        <div class="mb-3">
+                            <input type="email" id="recovery-email" class="form-control" placeholder="Seu e-mail cadastrado" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Enviar Link</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#" id="back-to-login" class="text-info text-decoration-none small">Voltar ao login</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Alternância de Cards
+        const loginCard = document.getElementById('login-card');
+        const forgotCard = document.getElementById('forgot-card');
+
+        document.getElementById('go-to-forgot').addEventListener('click', (e) => {
+            e.preventDefault();
+            loginCard.classList.add('hidden');
+            forgotCard.classList.remove('hidden');
+        });
+
+        document.getElementById('back-to-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            forgotCard.classList.add('hidden');
+            loginCard.classList.remove('hidden');
+        });
+
+        // Lógica de envio (Frontend enviando para o Servidor)
+        document.getElementById('forgot-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('recovery-email').value;
+            
+            try {
+                const response = await fetch('/forgot-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+
+                if (response.ok) {
+                    alert('Verifique sua caixa de entrada!');
+                } else {
+                    alert('Erro ao enviar e-mail.');
+                }
+            } catch (err) {
+                alert('Erro na conexão com o servidor.');
+            }
+        });
+    </script>
+</body>
+</html>

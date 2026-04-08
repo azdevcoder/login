@@ -1,0 +1,20 @@
+{
+  "name": "login-azdev-coder",
+  "version": "1.0.0",
+  "description": "Sistema de login e recuperação de senha",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "André Zago",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "nodemailer": "^6.9.7"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
